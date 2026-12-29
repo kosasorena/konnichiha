@@ -1,0 +1,30 @@
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#1b1b1b);--panel:light-dark(#fff,#262626);--text:light-dark(#1c1c1c,#eee);--line:light-dark(#bbb,#555);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg) center/cover;color:var(--text);font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+header,footer{display:flex;gap:6px;align-items:flex-end;padding:8px 10px;background:var(--panel)}
+header{border-bottom:1px solid var(--line);align-items:center}
+footer{border-top:1px solid var(--line)}
+h1{flex:1;margin:0;font-size:1rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+button,input,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:6px 10px}
+header button{font-size:.8rem;padding:4px 8px}
+button{cursor:pointer}
+button:disabled,textarea:disabled{opacity:.5;cursor:default}
+textarea{flex:1;min-width:0;resize:none;font-size:16px;max-height:120px}
+main{flex:1;overflow-y:auto;padding:12px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:10px}
+.msg.r{align-items:flex-end}
+.who,.text{background:var(--panel);border-radius:3px}
+.who{font-size:.72rem;padding:0 4px;margin-bottom:2px}
+.text{max-width:82%;padding:8px 11px;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.empty{width:max-content;max-width:100%;margin:30vh auto 0;padding:6px 12px;background:var(--panel)}
+#notice,#status{margin:0;padding:6px 12px;background:var(--panel);white-space:pre-wrap}
+#notice{border-top:2px solid #c0392b}
+#status{font-size:.75rem;text-align:right}
+dialog{width:min(420px,92vw);max-height:85%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:4px}
+dialog h2{margin:0 0 10px;font-size:1rem}
+label{display:flex;flex-direction:column;gap:3px;margin-bottom:10px;font-size:.85rem}
+label.row{flex-direction:row;justify-content:space-between;align-items:center}
+input[type=color]{width:56px;height:32px;padding:2px}
+.hint{margin:-4px 0 10px;font-size:.75rem}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
