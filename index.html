@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>konnichiha</title>
+<meta name="claude:search" content="自問自答できる会話風チャット。質問も答えも自分で書き、左右が交互に入れ替わる。5時間と週間の回数制限があり、名前、色、背景、制限メッセージを自分で変えられる。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">konnichiha</h1>
+  <button id="undo">1つ戻す</button>
+  <button id="clear">最初から</button>
+  <button id="open">設定</button>
+</header>
+<main id="log" aria-live="polite"></main>
+<p id="notice" hidden></p>
+<p id="status"></p>
+<footer>
+  <textarea id="in" rows="1" aria-label="メッセージ"></textarea>
+  <button id="send">送る</button>
+</footer>
+<dialog id="dlg">
+  <h2>設定</h2>
+  <label>チャットの名前<input id="name"></label>
+  <label>左の人の名前<input id="left"></label>
+  <label>右の人の名前<input id="right"></label>
+  <label>5時間で送れる回数（0で無制限）<input id="max5" type="number" min="0"></label>
+  <label>1週間で送れる回数（0で無制限）<input id="maxW" type="number" min="0"></label>
+  <label>5時間制限のメッセージ<textarea id="msg5" rows="2"></textarea></label>
+  <label>週間制限のメッセージ<textarea id="msgW" rows="2"></textarea></label>
+  <p class="hint">{time} は解除される日時に置き換わります。</p>
+  <label class="row">背景の色<input id="bg" type="color"></label>
+  <label class="row">左の吹き出し<input id="cl" type="color"></label>
+  <label class="row">右の吹き出し<input id="cr" type="color"></label>
+  <label>背景の画像<input id="img" type="file" accept="image/*"></label>
+  <p class="hint" id="err"></p>
+  <div class="actions">
+    <button id="noimg">画像を外す</button>
+    <button id="reset">使用回数を0にする</button>
+    <button id="defaults">初期設定に戻す</button>
+    <button id="close" class="main">閉じる</button>
+  </div>
+</dialog>
+<script src="js/storage.js"></script>
+<script src="js/limit.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
